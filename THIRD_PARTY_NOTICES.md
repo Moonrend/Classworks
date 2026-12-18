@@ -43,3 +43,14 @@ SOFTWARE.
 - 使用范围：`apps/web/src/data/gaokao-poetry/divided.json` 经上述插件整理自该项目的诗句数据集，并补充了册别字段。
 - 修改说明：仅格式化为 Prettier 风格，诗文文字未作改动。
 - 许可说明：该数据（含上述整理与格式化后的版本）继续以 CC BY-SA 4.0 分发，不受本项目 AGPL-3.0 影响；再分发或修改后需保留署名，并以相同许可证共享。
+
+## 3. HarmonyOS Sans（字体）
+
+- 作品：HarmonyOS Sans，版权归 Huawei Device Co., Ltd. 所有（License Notice: Copyright 2021 Huawei Device Co., Ltd.）
+- 许可证：HarmonyOS Sans Fonts License Agreement（非 SIL OFL，华为自定义许可）
+- 使用范围：`apps/web/public/uaf/HarmonyOS_Sans_SC_Light.ttf`、`HarmonyOS_Sans_SC_Regular.ttf`、`HarmonyOS_Sans_SC_Bold.ttf`，用于 UAF / PDF 导出的字体渲染与子集嵌入。
+- 合规说明：
+  - 依许可条款 1)，已在导出界面注明「导出使用 HarmonyOS Sans 字体」，并在本文件与 [README](README.md) 中声明。
+  - 依许可条款 2)，字体文件保持原样，未作任何修改；导出时按许可允许的 embed 方式将字体嵌入 PDF，子集化在内存中完成，不生成或分发独立的字体文件。
+  - 依许可条款 3)，字体仅作为本应用的一部分随包分发，不单独提供下载。
+  - 依许可条款 4)，字体副本旁保留版权声明与完整协议：[LICENSE_Fonts.txt](apps/web/public/uaf/LICENSE_Fonts.txt)。

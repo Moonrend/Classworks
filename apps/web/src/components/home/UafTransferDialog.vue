@@ -157,6 +157,11 @@
                   </v-expansion-panel-text>
                 </v-expansion-panel>
               </v-expansion-panels>
+
+              <div class="text-caption text-medium-emphasis mt-2">
+                导出使用 HarmonyOS Sans 字体（Copyright 2021 Huawei Device Co., Ltd.，HarmonyOS Sans
+                Fonts License Agreement）。
+              </div>
             </div>
           </div>
         </template>
