@@ -13,8 +13,11 @@
         {{ sentence }}
       </div>
       <div class="text-medium-emphasis serif-font" :style="authorStyle">
-        <span v-if="author" class="mr-2">{{ author }}</span>
-        <span v-if="origin">《{{ origin }}》</span>
+        <span v-if="meta" class="hitokoto-meta">{{ meta }}</span>
+        <template v-else>
+          <span v-if="author" class="mr-2">{{ author }}</span>
+          <span v-if="origin">《{{ origin }}》</span>
+        </template>
       </div>
     </v-card-text>
   </v-card>
@@ -23,6 +26,7 @@
 <script>
 import { SettingsManager, watchSettings } from '@/utils/settings'
 import dataProvider from '@/utils/dataProvider'
+import { GAOKAO_BOOKS, getRandomPoetry } from '@/utils/gaokaoPoetry'
 import axios from 'axios'
 import { Base64 } from 'js-base64'
 
@@ -45,10 +49,13 @@ export default {
         sources: ['zhaoyu'],
         sensitiveWords: [],
         hitokotoCategories: [],
+        gaokaoBooks: [...GAOKAO_BOOKS],
+        gaokaoOnlyRecitation: false,
       },
       sentence: '',
       author: '',
       origin: '',
+      meta: '',
       loading: false,
       timer: null,
       unwatch: null,
@@ -118,6 +125,11 @@ export default {
             hitokotoCategories: Array.isArray(data.hitokotoCategories)
               ? data.hitokotoCategories
               : [],
+            gaokaoBooks:
+              Array.isArray(data.gaokaoBooks) && data.gaokaoBooks.length > 0
+                ? data.gaokaoBooks
+                : [...GAOKAO_BOOKS],
+            gaokaoOnlyRecitation: data.gaokaoOnlyRecitation === true,
           }
         }
       } catch (e) {
@@ -145,6 +157,7 @@ export default {
         let content = ''
         let author = ''
         let origin = ''
+        let meta = ''
 
         if (source === 'hitokoto') {
           const params = new URLSearchParams()
@@ -189,6 +202,18 @@ export default {
             this.loading = false
             return this.fetchSentence()
           }
+        } else if (source === 'gaokao') {
+          // 高考古诗文：名句作主句，作者 / 篇目 / 册别作副标题
+          const picked = getRandomPoetry({
+            books: this.kvConfig.gaokaoBooks,
+            onlyRecitation: this.kvConfig.gaokaoOnlyRecitation,
+          })
+          if (picked) {
+            content = picked.sentence
+            meta = picked.meta
+          } else {
+            content = '请至少选择一个册别'
+          }
         }
 
         if (content) {
@@ -204,12 +229,14 @@ export default {
           this.sentence = content
           this.author = author || ''
           this.origin = origin || '未知'
+          this.meta = meta
         }
       } catch (e) {
         console.error('Failed to fetch sentence', e)
         this.sentence = '获取失败'
         this.author = ''
         this.origin = ''
+        this.meta = ''
       } finally {
         this.loading = false
       }
@@ -225,6 +252,13 @@ export default {
 }
 .hitokoto-card:hover {
   transform: translateY(-2px);
+}
+.hitokoto-meta {
+  display: block;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .serif-font {
   font-family:

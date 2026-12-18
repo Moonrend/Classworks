@@ -95,4 +95,6 @@ ZeroCat 的项目 遵循 [Contributor Covenant](http://contributor-covenant.org/
 
 ZeroCat 社区项目遵循 [AGPL-3.0 许可证](LICENSE)。
 
+内置的「高考古诗文」数据（`apps/web/src/data/gaokao-poetry/`）遵循 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，第三方代码与数据的完整许可及修改说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
 Copyright (C) 2020-2026 Sunwuyuan.
