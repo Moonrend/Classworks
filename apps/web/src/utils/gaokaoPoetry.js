@@ -1,7 +1,10 @@
 // 高考古诗文数据源
 //
-// 取句与排版逻辑参考 GaokaoPoetryPlugin（MIT，https://github.com/xiaoxinxin-Zn/GaokaoPoetryPlugin）
-// 古诗文数据来源：gaokao-poetry by Clover Yan（CC BY-SA 4.0，https://github.com/clover-tree/gaokao-poetry）
+// 逻辑移植自 GaokaoPoetryPlugin（MIT，Copyright (c) 2026 Xin_Zn）
+// https://github.com/xiaoxinxin-Zn/GaokaoPoetryPlugin
+// 古诗文数据来自 gaokao-poetry by Clover Yan（CC BY-SA 4.0）
+// https://github.com/clover-tree/gaokao-poetry
+// 许可证全文与修改说明见根目录 THIRD_PARTY_NOTICES.md
 import divided from '@/data/gaokao-poetry/divided.json'
 import mustResite from '@/data/gaokao-poetry/mustResite.json'
 

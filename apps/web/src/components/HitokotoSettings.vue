@@ -153,7 +153,16 @@
           >
             gaokao-poetry by Clover Yan
           </a>
-          （CC BY-SA 4.0），实现参考
+          （
+          <a
+            href="https://creativecommons.org/licenses/by-sa/4.0/"
+            target="_blank"
+            rel="license noopener noreferrer"
+            class="text-primary"
+          >
+            CC BY-SA 4.0
+          </a>
+          ），实现移植自
           <a
             href="https://github.com/xiaoxinxin-Zn/GaokaoPoetryPlugin"
             target="_blank"
@@ -162,7 +171,7 @@
           >
             GaokaoPoetryPlugin
           </a>
-          。
+          （MIT），许可见项目根目录 THIRD_PARTY_NOTICES.md。
         </div>
       </v-list-item>
 
