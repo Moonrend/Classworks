@@ -42,6 +42,15 @@
             :disabled="loading"
             @update:model-value="saveKvSettings"
           />
+          <v-checkbox
+            v-model="kvConfig.sources"
+            label="高考古诗文"
+            value="gaokao"
+            hide-details
+            density="compact"
+            :disabled="loading"
+            @update:model-value="saveKvSettings"
+          />
         </div>
         <div class="text-caption text-orange mt-2">
           <v-icon size="x-small" color="orange" class="mr-1"> mdi-alert </v-icon>
@@ -102,6 +111,58 @@
           >
             {{ testMessage }}
           </v-alert>
+        </div>
+      </v-list-item>
+
+      <v-list-item v-if="kvConfig.sources.includes('gaokao')">
+        <v-list-item-title class="mb-2"> 教材册别筛选 </v-list-item-title>
+        <div class="text-caption text-grey mb-2">
+          至少选择一个册别；全部取消时卡片会提示选择册别。
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <v-checkbox
+            v-for="book in bookOptions"
+            :key="book"
+            v-model="kvConfig.gaokaoBooks"
+            :label="book"
+            :value="book"
+            hide-details
+            density="compact"
+            class="mr-4"
+            :disabled="loading"
+            @update:model-value="saveKvSettings"
+          />
+        </div>
+        <v-checkbox
+          v-model="kvConfig.gaokaoOnlyRecitation"
+          label="仅展示高考背诵篇目"
+          hide-details
+          density="compact"
+          class="mt-2"
+          :disabled="loading"
+          @update:model-value="saveKvSettings"
+        />
+        <div class="text-caption text-grey mt-2">
+          开启后只轮播 21 篇高考背诵篇目，共 533 条名句。<br />
+          数据来源：
+          <a
+            href="https://github.com/clover-tree/gaokao-poetry"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-primary"
+          >
+            gaokao-poetry by Clover Yan
+          </a>
+          （CC BY-SA 4.0），实现参考
+          <a
+            href="https://github.com/xiaoxinxin-Zn/GaokaoPoetryPlugin"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-primary"
+          >
+            GaokaoPoetryPlugin
+          </a>
+          。
         </div>
       </v-list-item>
 
@@ -304,6 +365,7 @@
 import SettingGroup from './settings/SettingGroup.vue'
 import SettingItem from './settings/SettingItem.vue'
 import dataProvider from '@/utils/dataProvider'
+import { GAOKAO_BOOKS } from '@/utils/gaokaoPoetry'
 import axios from 'axios'
 
 export default {
@@ -319,7 +381,10 @@ export default {
         sensitiveWords: '',
         jinrishiciToken: null,
         hitokotoCategories: [],
+        gaokaoBooks: [...GAOKAO_BOOKS],
+        gaokaoOnlyRecitation: false,
       },
+      bookOptions: GAOKAO_BOOKS,
       hitokotoCategories: [
         { value: 'a', label: '动画' },
         { value: 'b', label: '漫画' },
@@ -364,6 +429,11 @@ export default {
             hitokotoCategories: Array.isArray(data.hitokotoCategories)
               ? data.hitokotoCategories
               : [],
+            gaokaoBooks:
+              Array.isArray(data.gaokaoBooks) && data.gaokaoBooks.length > 0
+                ? data.gaokaoBooks
+                : [...GAOKAO_BOOKS],
+            gaokaoOnlyRecitation: data.gaokaoOnlyRecitation === true,
           }
         }
       } catch (e) {
