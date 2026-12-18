@@ -54,3 +54,12 @@ SOFTWARE.
   - 依许可条款 2)，字体文件保持原样，未作任何修改；导出时按许可允许的 embed 方式将字体嵌入 PDF，子集化在内存中完成，不生成或分发独立的字体文件。
   - 依许可条款 3)，字体仅作为本应用的一部分随包分发，不单独提供下载。
   - 依许可条款 4)，字体副本旁保留版权声明与完整协议：[LICENSE_Fonts.txt](apps/web/public/uaf/LICENSE_Fonts.txt)。
+
+## 4. HarfBuzz / harfbuzzjs（`hb-subset.wasm`）
+
+- 作品：HarfBuzz（Copyright © 2010-2022 Google, Inc. 等，完整版权清单见许可全文）与 harfbuzzjs（Copyright (c) 2019-2026 The harfbuzzjs project authors）
+- 许可证：HarfBuzz「Old MIT」+ harfbuzzjs MIT
+- 来源：<https://github.com/harfbuzz/harfbuzz>、<https://github.com/harfbuzz/harfbuzzjs>
+- 使用范围：`apps/web/public/uaf/hb-subset.wasm`，用于 UAF / PDF 导出时对字体做子集化。
+- 修改说明：二进制文件原样分发，未作修改。
+- 许可全文：[LICENSE_HarfBuzz.txt](apps/web/public/uaf/LICENSE_HarfBuzz.txt)。
